@@ -11,4 +11,7 @@ services:
       - HOMEPAGE_ALLOWED_HOSTS=192.168.1.47:3000,dash.nut-at-home.party
       - HOMEPAGE_VAR_JELLYFIN_KEY=${HOMEPAGE_VAR_JELLYFIN_KEY}
       - HOMEPAGE_VAR_PIHOLE_KEY=${HOMEPAGE_VAR_PIHOLE_KEY}
+    labels:
+      - homelab.description=Dashboard with live widgets for every service
+      - homelab.url=https://gethomepage.dev
     restart: unless-stopped

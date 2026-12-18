@@ -1,6 +1,9 @@
 services:
   cloudflared:
     image: cloudflare/cloudflared:latest
+    labels:
+      - homelab.description=Tunnel for remote access w/o open ports
+      - homelab.url=https://github.com/cloudflare/cloudflared
     container_name: cloudflared
     command: tunnel --no-autoupdate run
     environment:
