@@ -8,7 +8,7 @@ services:
       - ./config:/app/config
       - /var/run/docker.sock:/var/run/docker.sock:ro
     environment:
-      - HOMEPAGE_ALLOWED_HOSTS=192.168.1.47:3000
+      - HOMEPAGE_ALLOWED_HOSTS=192.168.1.47:3000,dash.nut-at-home.party
       - HOMEPAGE_VAR_JELLYFIN_KEY=${HOMEPAGE_VAR_JELLYFIN_KEY}
       - HOMEPAGE_VAR_PIHOLE_KEY=${HOMEPAGE_VAR_PIHOLE_KEY}
     restart: unless-stopped
