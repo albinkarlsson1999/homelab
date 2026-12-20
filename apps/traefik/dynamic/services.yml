@@ -36,6 +36,9 @@ http:
     proxmox:
       rule: Host(`proxmox.lan.nut-at-home.party`)
       service: proxmox
+    vaultwarden:
+      rule: Host(`vault.lan.nut-at-home.party`)
+      service: vaultwarden
 
   services:
     homepage:
@@ -75,6 +78,9 @@ http:
       loadBalancer:
         serversTransport: insecure
         servers: [{ url: "https://192.168.1.50:8006" }]
+    vaultwarden:
+      loadBalancer:
+        servers: [{ url: "http://192.168.1.47:8222" }]
 
   serversTransports:
     insecure:

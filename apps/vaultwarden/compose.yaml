@@ -1,0 +1,16 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    ports:
+      - 8222:80
+    environment:
+      - DOMAIN=https://vault.lan.nut-at-home.party
+      - SIGNUPS_ALLOWED=${SIGNUPS_ALLOWED}
+      - TZ=Europe/Stockholm
+    volumes:
+      - /opt/data/vaultwarden:/data
+    labels:
+      - homelab.description=Self-hosted password manager (Bitwarden compatible)
+      - homelab.url=https://github.com/dani-garcia/vaultwarden
+    restart: unless-stopped
