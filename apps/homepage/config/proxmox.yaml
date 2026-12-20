@@ -1,5 +1,5 @@
 ---
 pve:
-   url: 192.168.1.50:8006
+   url: https://192.168.1.50:8006
    token: "{{HOMEPAGE_VAR_PROXMOX_USER}}"
    secret: "{{HOMEPAGE_VAR_PROXMOX_PASS}}"
