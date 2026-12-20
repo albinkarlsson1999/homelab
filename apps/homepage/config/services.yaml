@@ -132,6 +132,7 @@
           type: arcane
           url: http://192.168.1.47:3552
           env: 0
+          version: 2
           key: "{{HOMEPAGE_VAR_ARCANE_KEY}}"
 
 - Webb:
