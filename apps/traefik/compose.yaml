@@ -1,7 +1,9 @@
 services:
-  image: traefik:v3.7
-  command:
-    - --api.dashboard=true
+  traefik:
+    image: traefik:v3.7
+    container_name: traefik
+    command:
+      - --api.dashboard=true
       - --providers.file.directory=/etc/traefik/dynamic
       - --providers.file.watch=true
       - --entrypoints.web.address=:80
@@ -15,16 +17,15 @@ services:
       - --certificatesresolvers.cloudflare.acme.storage=/acme/acme.json
       - --certificatesresolvers.cloudflare.acme.dnschallenge.provider=cloudflare
       - --certificatesresolvers.cloudflare.acme.dnschallenge.resolvers=1.1.1.1:53,9.9.9.9:53
-  ports:
+    ports:
       - 80:80
       - 443:443
-  enviroment:
+    environment:
       - CF_DNS_API_TOKEN=${CF_DNS_API_TOKEN}
-  volumes:
+    volumes:
       - ./dynamic:/etc/traefik/dynamic:ro
       - /opt/data/traefik:/acme
-  labels:
-      - homelab.description=Reverse proxy with wildcard Lets Encrypt certification
+    labels:
+      - homelab.description=Reverse proxy with wildcard Lets Encrypt certificate
       - homelab.url=https://traefik.io
-  restart: unless-stopped
-      
+    restart: unless-stopped
