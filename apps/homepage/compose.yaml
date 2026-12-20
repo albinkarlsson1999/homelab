@@ -8,9 +8,25 @@ services:
       - ./config:/app/config
       - /var/run/docker.sock:/var/run/docker.sock:ro
     environment:
-      - HOMEPAGE_ALLOWED_HOSTS=192.168.1.47:3000,dash.nut-at-home.party
-      - HOMEPAGE_VAR_JELLYFIN_KEY=${HOMEPAGE_VAR_JELLYFIN_KEY}
-      - HOMEPAGE_VAR_PIHOLE_KEY=${HOMEPAGE_VAR_PIHOLE_KEY}
+      - HOMEPAGE_ALLOWED_HOSTS=192.168.1.47:3000,dash.nut-at-home.party,homepage.lan.nut-at-home.party
+      - HOMEPAGE_VAR_JELLYFIN_KEY=${JELLYFIN_KEY}
+      - HOMEPAGE_VAR_SEERR_KEY=${SEERR_KEY}
+      - HOMEPAGE_VAR_SONARR_KEY=${SONARR_KEY}
+      - HOMEPAGE_VAR_RADARR_KEY=${RADARR_KEY}
+      - HOMEPAGE_VAR_PROWLARR_KEY=${PROWLARR_KEY}
+      - HOMEPAGE_VAR_QBIT_USER=${QBIT_USER}
+      - HOMEPAGE_VAR_QBIT_PASS=${QBIT_PASS}
+      - HOMEPAGE_VAR_HA_TOKEN=${HA_TOKEN}
+      - HOMEPAGE_VAR_PIHOLE_KEY=${PIHOLE_KEY}
+      - HOMEPAGE_VAR_ARCANE_KEY=${ARCANE_KEY}
+      - HOMEPAGE_VAR_PROXMOX_USER=${PROXMOX_USER}
+      - HOMEPAGE_VAR_PROXMOX_PASS=${PROXMOX_PASS}
+      - HOMEPAGE_VAR_UNIFI_USER=${UNIFI_USER}
+      - HOMEPAGE_VAR_UNIFI_PASS=${UNIFI_PASS}
+      - HOMEPAGE_VAR_CF_ACCOUNT_ID=${CF_ACCOUNT_ID}
+      - HOMEPAGE_VAR_CF_TUNNEL_TOKEN=${CF_TUNNEL_TOKEN}
+      - HOMEPAGE_VAR_CF_TUNNEL_APPS_ID=${CF_TUNNEL_APPS_ID}
+      - HOMEPAGE_VAR_CF_TUNNEL_HA_ID=${CF_TUNNEL_HA_ID}   
     labels:
       - homelab.description=Dashboard with live widgets for every service
       - homelab.url=https://gethomepage.dev
