@@ -1,72 +1,141 @@
 ---
-# For configuration options and examples, please see:
-# https://gethomepage.dev/configs/services
-
-- Smart home:
-    - Home Assistant:
-        icon: home-assistant
-        href: https://ha.lan.nut-at-home.party
-        description: Smart home hub
-        server: my-docker
-        container: homeassistant
-
 - Media:
     - Jellyfin:
         icon: jellyfin
         href: https://jellyfin.lan.nut-at-home.party
-        description: Media server
-        server: my-docker
-        container: jellyfin
+        description: Film & serier
+        proxmoxNode: pve
+        proxmoxVMID: 100
         widget:
           type: jellyfin
-          url: http://jellyfin:8096
+          url: http://192.168.1.122:8096
           key: "{{HOMEPAGE_VAR_JELLYFIN_KEY}}"
           version: 2
-          enableUser: true
-          enableMediaControl: false
+          enableBlocks: true
+          enableNowPlaying: true
+    - Seerr:
+        icon: jellyseerr
+        href: https://seerr.lan.nut-at-home.party
+        description: Önskelista
+        widget:
+          type: jellyseerr
+          url: http://192.168.1.122:5055
+          key: "{{HOMEPAGE_VAR_SEERR_KEY}}"
 
-- Network:
+- Nedladdning:
+    - Sonarr:
+        icon: sonarr
+        href: https://sonarr.lan.nut-at-home.party
+        widget:
+          type: sonarr
+          url: http://192.168.1.122:8989
+          key: "{{HOMEPAGE_VAR_SONARR_KEY}}"
+    - Radarr:
+        icon: radarr
+        href: https://radarr.lan.nut-at-home.party
+        widget:
+          type: radarr
+          url: http://192.168.1.122:7878
+          key: "{{HOMEPAGE_VAR_RADARR_KEY}}"
+    - Prowlarr:
+        icon: prowlarr
+        href: https://prowlarr.lan.nut-at-home.party
+        widget:
+          type: prowlarr
+          url: http://192.168.1.122:9696
+          key: "{{HOMEPAGE_VAR_PROWLARR_KEY}}"
+    - qBittorrent:
+        icon: qbittorrent
+        href: https://qbit.lan.nut-at-home.party
+        widget:
+          type: qbittorrent
+          url: http://192.168.1.122:8080
+          username: "{{HOMEPAGE_VAR_QBIT_USER}}"
+          password: "{{HOMEPAGE_VAR_QBIT_PASS}}"
+
+- Hemmet:
+    - Home Assistant:
+        icon: home-assistant
+        href: https://ha.lan.nut-at-home.party
+        description: Smarta hemmet
+        proxmoxNode: pve
+        proxmoxVMID: 101
+        widget:
+          type: homeassistant
+          url: http://192.168.1.186:8123
+          key: "{{HOMEPAGE_VAR_HA_TOKEN}}"
+
+- Nätverk:
+    - UniFi:
+        icon: ubiquiti-unifi
+        href: https://192.168.1.1
+        description: UCG Ultra
+        widget:
+          type: unifi
+          url: https://192.168.1.1
+          username: "{{HOMEPAGE_VAR_UNIFI_USER}}"
+          password: "{{HOMEPAGE_VAR_UNIFI_PASS}}"
     - Pi-hole:
         icon: pi-hole
         href: https://pihole.lan.nut-at-home.party/admin
-        description: DNS & ad blocking
         server: my-docker
         container: pihole
         widget:
           type: pihole
-          url: http://192.168.1.10:8082
+          url: http://192.168.1.47:8081
           version: 6
           key: "{{HOMEPAGE_VAR_PIHOLE_KEY}}"
     - Traefik:
         icon: traefik
         href: https://traefik.lan.nut-at-home.party
-        description: Reverse proxy
         server: my-docker
         container: traefik
-    - UniFi:
-        icon: ubiquiti-unifi
-        href: https://192.168.1.1
-        description: UCG Ultra
-    - Cloudflare:
-        icon: cloudflare
-        href: https://dash.cloudflare.com/99fe0403432819b0200bf0129a0c41c5/home
-        description: Dashboard
-
-- Infrastructure:
-    - Portainer:
-        icon: portainer
-        href: https://portainer.lan.nut-at-home.party
-        description: Container management
-        server: my-docker
-        container: portainer
         widget:
-          type: portainer
-          url: https://portainer.lan.nut-at-home.party
-          env: 3
-          key: "{{HOMEPAGE_VAR_PORTAINER_KEY}}"
+          type: traefik
+          url: https://traefik.lan.nut-at-home.party
+    - Tunnel apps:
+        icon: cloudflare
+        href: https://one.dash.cloudflare.com
+        server: my-docker
+        container: cloudflared
+        widget:
+          type: cloudflared
+          accountid: "{{HOMEPAGE_VAR_CF_ACCOUNT_ID}}"
+          tunnelid: "{{HOMEPAGE_VAR_CF_TUNNEL_APPS_ID}}"
+          key: "{{HOMEPAGE_VAR_CF_TUNNEL_TOKEN}}"
+    - Tunnel HA:
+        icon: cloudflare
+        href: https://one.dash.cloudflare.com
+        widget:
+          type: cloudflared
+          accountid: "{{HOMEPAGE_VAR_CF_ACCOUNT_ID}}"
+          tunnelid: "{{HOMEPAGE_VAR_CF_TUNNEL_HA_ID}}"
+          key: "{{HOMEPAGE_VAR_CF_TUNNEL_TOKEN}}"
+
+- Infrastruktur:
+    - Proxmox:
+        icon: proxmox
+        href: https://proxmox.lan.nut-at-home.party
+        widget:
+          type: proxmox
+          url: https://192.168.1.50:8006
+          username: "{{HOMEPAGE_VAR_PROXMOX_USER}}"
+          password: "{{HOMEPAGE_VAR_PROXMOX_PASS}}"
+          node: pve
+    - Arcane:
+        icon: mdi-docker
+        href: https://arcane.lan.nut-at-home.party
+        proxmoxNode: pve
+        proxmoxVMID: 102
+        proxmoxType: lxc
+        widget:
+          type: arcane
+          url: http://192.168.1.47:3552
+          key: "{{HOMEPAGE_VAR_ARCANE_KEY}}"
+
+- Webb:
     - Portfolio:
         icon: https://albinkarlsson.dev/favicon.svg
         href: https://albinkarlsson.dev
-        description: Personal portfolio status
+        description: albinkarlsson.dev
         siteMonitor: https://albinkarlsson.dev
-        statusStyle: "dot"

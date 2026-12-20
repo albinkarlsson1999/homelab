@@ -3,10 +3,11 @@
 # https://gethomepage.dev/configs/info-widgets/
 
 - resources:
+    label: Proxmox
     cpu: true
     cputemp: true
     memory: true
-    disk: /
+    uptime: true
     network: true
 
 - search:

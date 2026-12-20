@@ -1,8 +1,36 @@
-title: Server - Dashboard
-background:
-  image:  https://img.freepik.com/free-vector/gradient-abstract-wireframe-background_23-2149009903.jpg?semt=ais_hybrid&w=740&q=80
-  blur: sm
-
+title: Moderskeppet
+language: sv
 theme: dark
 color: slate
+headerStyle: clean
+statusStyle: dot
+hideVersion: true
+cardBlur: sm
+target: _blank
+useEqualHeights: true
 
+layout:
+  Media:
+    style: row
+    columns: 2
+    icon: mdi-play-box-multiple
+  Nedladdning:
+    style: row
+    columns: 4
+    icon: mdi-download
+  Hemmet:
+    style: row
+    columns: 1
+    icon: mdi-home
+  Nätverk:
+    style: row
+    columns: 4
+    icon: mdi-lan
+  Infrastruktur:
+    style: row
+    columns: 2
+    icon: mdi-server
+  Webb:
+    style: row
+    columns: 1
+    icon: mdi-web
