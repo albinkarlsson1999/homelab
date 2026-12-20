@@ -1,0 +1,78 @@
+http:
+  routers:
+    traefik:
+      rule: Host(`traefik.lan.nut-at-home.party`)
+      service: api@internal
+    homepage:
+      rule: Host(`homepage.lan.nut-at-home.party`)
+      service: homepage
+    arcane:
+      rule: Host(`arcane.lan.nut-at-home.party`)
+      service: arcane
+    pihole:
+      rule: Host(`pihole.lan.nut-at-home.party`)
+      service: pihole
+    jellyfin:
+      rule: Host(`jellyfin.lan.nut-at-home.party`)
+      service: jellyfin
+    seerr:
+      rule: Host(`seerr.lan.nut-at-home.party`)
+      service: seerr
+    sonarr:
+      rule: Host(`sonarr.lan.nut-at-home.party`)
+      service: sonarr
+    radarr:
+      rule: Host(`radarr.lan.nut-at-home.party`)
+      service: radarr
+    prowlarr:
+      rule: Host(`prowlarr.lan.nut-at-home.party`)
+      service: prowlarr
+    qbittorrent:
+      rule: Host(`qbit.lan.nut-at-home.party`)
+      service: qbittorrent
+    homeassistant:
+      rule: Host(`ha.lan.nut-at-home.party`)
+      service: homeassistant
+    proxmox:
+      rule: Host(`proxmox.lan.nut-at-home.party`)
+      service: proxmox
+
+  services:
+    homepage:
+      loadBalancer:
+        servers: [{ url: "http://192.168.1.47:3000" }]
+    arcane:
+      loadBalancer:
+        servers: [{ url: "http://192.168.1.47:3552" }]
+    pihole:
+      loadBalancer:
+        servers: [{ url: "http://192.168.1.47:8081" }]
+    jellyfin:
+      loadBalancer:
+        servers: [{ url: "http://192.168.1.122:8096" }]
+    seerr:
+      loadBalancer:
+        servers: [{ url: "http://192.168.1.122:5055" }]
+    sonarr:
+      loadBalancer:
+        servers: [{ url: "http://192.168.1.122:8989" }]
+    radarr:
+      loadBalancer:
+        servers: [{ url: "http://192.168.1.122:7878" }]
+    prowlarr:
+      loadBalancer:
+        servers: [{ url: "http://192.168.1.122:9696" }]
+    qbittorrent:
+      loadBalancer:
+        servers: [{ url: "http://192.168.1.122:8080" }]
+    homeassistant:
+      loadBalancer:
+        servers: [{ url: "http://192.168.1.186:8123" }]
+    proxmox:
+      loadBalancer:
+        serversTransport: insecure
+        servers: [{ url: "https://192.168.1.50:8006" }]
+
+  serversTransports:
+    insecure:
+      insecureSkipVerify: true

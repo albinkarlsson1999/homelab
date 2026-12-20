@@ -1,0 +1,30 @@
+services:
+  image: traefik:v3.7
+  command:
+    - --api.dashboard=true
+      - --providers.file.directory=/etc/traefik/dynamic
+      - --providers.file.watch=true
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.websecure.address=:443
+      - --entrypoints.websecure.http.tls.certresolver=cloudflare
+      - --entrypoints.websecure.http.tls.domains[0].main=lan.nut-at-home.party
+      - --entrypoints.websecure.http.tls.domains[0].sans=*.lan.nut-at-home.party
+      - --certificatesresolvers.cloudflare.acme.email=${ACME_EMAIL}
+      - --certificatesresolvers.cloudflare.acme.storage=/acme/acme.json
+      - --certificatesresolvers.cloudflare.acme.dnschallenge.provider=cloudflare
+      - --certificatesresolvers.cloudflare.acme.dnschallenge.resolvers=1.1.1.1:53,9.9.9.9:53
+  ports:
+      - 80:80
+      - 443:443
+  enviroment:
+      - CF_DNS_API_TOKEN=${CF_DNS_API_TOKEN}
+  volumes:
+      - ./dynamic:/etc/traefik/dynamic:ro
+      - /opt/data/traefik:/acme
+  labels:
+      - homelab.description=Reverse proxy with wildcard Lets Encrypt certification
+      - homelab.url=https://traefik.io
+  restart: unless-stopped
+      
